@@ -61,3 +61,98 @@
     move();
   }
 })();
+
+// Keep the existing navigation available above the expanded menu.
+(function () {
+  const panel = document.getElementById('pmgpt-menu-panel');
+  const toggle = document.getElementById('pmgpt-menu-toggle');
+  const header = toggle?.closest('.fse-header');
+  const shell = panel?.closest('.theme-designer-header');
+  if (!header || !shell || !shell.contains(header)) return;
+
+  const syncHeight = () => shell.style.setProperty('--ek-header-height', header.offsetHeight + 'px');
+  syncHeight();
+  new ResizeObserver(syncHeight).observe(header);
+  panel.removeAttribute('role');
+  panel.removeAttribute('aria-modal');
+  panel.removeAttribute('aria-label');
+  const closeButton = panel.querySelector('#pmgpt-menu-close');
+  if (closeButton) closeButton.disabled = true;
+
+  new MutationObserver(() => {
+    const open = panel.classList.contains('open');
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (open) {
+      shell.setAttribute('role', 'dialog');
+      shell.setAttribute('aria-label', 'Меню сайта');
+      shell.setAttribute('aria-modal', 'true');
+      toggle.focus({preventScroll:true});
+    } else {
+      for (const attr of ['role', 'aria-label', 'aria-modal']) shell.removeAttribute(attr);
+    }
+  }).observe(panel, {attributes:true, attributeFilter:['class']});
+
+  header.addEventListener('click', event => {
+    if (event.target.closest('a') && panel.classList.contains('open')) toggle.click();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !panel.classList.contains('open')) return;
+    const items = [...shell.querySelectorAll('a[href],button:enabled,[tabindex="0"]')]
+      .filter(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    if (!items.length) return;
+    event.stopImmediatePropagation();
+    const edge = event.shiftKey ? 0 : items.length - 1;
+    if (document.activeElement === items[edge]) {
+      event.preventDefault();
+      items[event.shiftKey ? items.length - 1 : 0].focus();
+    }
+  }, true);
+})();
+
+// The compact header menu uses the same channels and destinations as the full menu.
+(function () {
+  const actions = document.querySelector('.fse-header .fse-header-actions');
+  const channels = document.querySelectorAll('.ek-menu-channels a');
+  if (!actions || !channels.length) return;
+
+  const group = document.createElement('div');
+  group.className = 'ek-header-chat';
+  group.innerHTML = '<button type="button" aria-label="Мессенджеры" aria-controls="ek-header-channels" aria-expanded="false"><i class="fas fa-comment-dots" aria-hidden="true"></i></button><div id="ek-header-channels" inert></div>';
+  const button = group.firstElementChild;
+  const list = group.lastElementChild;
+  channels.forEach(channel => {
+    const link = channel.cloneNode(true);
+    link.setAttribute('aria-label', channel.textContent.replace('МMAX', 'MAX').trim());
+    link.title = link.getAttribute('aria-label');
+    link.replaceChildren(link.firstElementChild);
+    list.append(link);
+  });
+  actions.prepend(group);
+
+  function show(open) {
+    list.inert = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  group.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') show(true);
+  });
+  group.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !list.contains(document.activeElement)) show(false);
+  });
+  button.addEventListener('click', event => {
+    show(event.pointerType === 'mouse' || list.inert);
+  });
+  group.addEventListener('focusout', event => {
+    if (!group.contains(event.relatedTarget)) show(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!group.contains(event.target)) show(false);
+  });
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !list.inert) {
+      event.stopPropagation();
+      show(false);
+      if (group.contains(document.activeElement)) button.focus();
+    }
+  }, true);
+})();

@@ -829,3 +829,57 @@ button.fse-button-max-pending{ opacity: .85; }
   .fse-breadcrumbs-inner{ padding: 10px 16px; }
   .fse-breadcrumbs li + li::before{ margin: 0 7px; }
 }
+
+/* Compact operator card */
+.k3-operator-card{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--s-muted);
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+}
+.k3-operator-copy .fse-heading{ margin-top: 0; }
+.k3-operator-points{ margin-bottom: 0; }
+.k3-operator-photo{
+  width: min(100%, 26rem);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--s-base);
+}
+.k3-operator-photo img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+@media (min-width: 50rem){
+  .k3-operator-card{
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+  }
+  .k3-operator-photo{ margin-inline: 0; }
+}
+
+/* Compact three-action rows */
+@media (min-width: 48.0625rem){
+  .fse-hero-buttons,
+  .fse-contact-buttons{
+    flex-flow: row nowrap;
+    gap: .75rem;
+  }
+  .fse-hero-buttons .fse-button,
+  .fse-contact-buttons .fse-button{
+    flex: 0 1 auto;
+    width: auto;
+    max-width: none;
+    min-height: 3rem;
+    padding: .75rem 1.125rem;
+    font-size: clamp(.875rem, 1.15vw, 1rem);
+    line-height: 1.2;
+  }
+}

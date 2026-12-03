@@ -24,6 +24,7 @@ get_header();
 
 <!-- ===== HERO (псевдо-3D) ===== -->
 <?php include get_template_directory() . '/template-parts/hero-3d.php'; ?>
+<?php get_template_part( 'template-parts/work-stack' ); ?>
 
 <!-- ===== УСЛУГИ ===== -->
 <section id="services" class="fse-section fse-section-dark fse-services">
@@ -36,7 +37,7 @@ get_header();
     <div class="fse-card fse-service-card animate-on-scroll">
       <div class="fse-card-icon"><i class="fas fa-digging fse-icon"></i></div>
       <h3 class="fse-heading">Копка траншей</h3>
-      <p class="fse-paragraph">Под водопровод, канализацию, дренаж и электрокабель. Длина и глубина обсуждаются по вашей задаче.</p>
+      <p class="fse-paragraph">Под водопровод, канализацию, дренаж и электрокабель. Только копка — монтаж труб и кабеля выполняют ваши специалисты.</p>
       <a href="/kopka-transhey/" class="fse-button fse-button-secondary">Подробнее</a>
     </div>
 
@@ -83,12 +84,6 @@ get_header();
     </div>
 
     <div class="fse-card fse-service-card animate-on-scroll">
-      <div class="fse-card-icon"><i class="fas fa-water fse-icon"></i></div>
-      <h3 class="fse-heading">Разработка грунта под коммуникации</h3>
-      <p class="fse-paragraph">Только копка. Монтаж труб и кабеля выполняют ваши специалисты — это их зона ответственности и гарантии.</p>
-      <a href="/kopka-transhey/" class="fse-button fse-button-secondary">Подробнее</a>
-    </div>
-    <div class="fse-card fse-service-card animate-on-scroll">
       <div class="fse-card-icon"><i class="fas fa-droplet fse-icon"></i></div>
       <h3 class="fse-heading">Дренажные канавы</h3>
       <p class="fse-paragraph">Копаю и чищу канавы для отвода воды с участка, вдоль дорог и в СНТ.</p>
@@ -112,12 +107,18 @@ get_header();
       <p class="fse-paragraph">Дворы и въезды, проезды в СНТ, площадки и парковки. Гружу снег в ваши самосвалы.</p>
       <a href="/uborka-snega/" class="fse-button fse-button-secondary">Подробнее</a>
     </div>
+    <div class="fse-card fse-service-card animate-on-scroll">
+      <div class="fse-card-icon"><i class="fas fa-compress-arrows-alt fse-icon"></i></div>
+      <h3 class="fse-heading">Мини-экскаватор</h3>
+      <p class="fse-paragraph">Гусеничный Yanmar для узких проездов и готовых участков: траншеи, септики, дренаж, пни.</p>
+      <a href="/mini-ekskavator/" class="fse-button fse-button-secondary">Подробнее</a>
+    </div>
 
   </div>
 
   <div class="fse-group animate-on-scroll">
     <blockquote class="fse-quote">
-      <p class="fse-paragraph"><strong>Важно и честно:</strong> гидромолот, бурение, вывоз грунта самосвалом, снегоуборка и демонтаж — это отдельные услуги, и без подтверждения я их не обещаю. Если задача выходит за возможности техники, скажу об этом сразу, а не после приезда.</p>
+      <p class="fse-paragraph"><strong>Важно и честно:</strong> гидромолот, бурение, вывоз грунта самосвалом и демонтаж — это отдельные услуги, и без подтверждения я их не обещаю. Если задача выходит за возможности техники, скажу об этом сразу, а не после приезда.</p>
     </blockquote>
   </div>
 </section>
@@ -132,7 +133,7 @@ get_header();
       <p class="fse-paragraph">По фото участка и размерам я заранее понимаю, реально ли заехать техникой и сколько займёт работа. Если задача не под эту машину — скажу до выезда, а не на месте.</p>
       <ul class="fse-feature-list">
         <li><i class="fas fa-check-circle fse-icon"></i> Один номер от звонка до окончания работы</li>
-        <li><i class="fas fa-check-circle fse-icon"></i> Оплата по факту: <?php kopka_e( 'price_hour' ); ?>, минимум — <?php kopka_e( 'min_order' ); ?></li>
+        <li><i class="fas fa-check-circle fse-icon"></i> Оплата по факту: погрузчик — <?php kopka_e( 'price_hour' ); ?>, мини-экскаватор — 2300 ₽/час, минимум — <?php kopka_e( 'min_order' ); ?></li>
         <li><i class="fas fa-check-circle fse-icon"></i> О сложностях предупреждаю до выезда</li>
       </ul>
       <a href="<?php echo esc_attr( $tel ); ?>" class="fse-button fse-button-primary">Обсудить задачу</a>
@@ -150,29 +151,19 @@ get_header();
 <section id="equipment" class="fse-section fse-section-dark">
   <div class="fse-group fse-section-header animate-on-scroll">
     <h2 class="fse-heading">Техника</h2>
-    <p class="fse-paragraph">Работаю на экскаваторе-погрузчике — колёсной машине, которая совмещает функции экскаватора и фронтального погрузчика. Она передвигается своим ходом, заезжает на участок через обычные ворота при достаточной ширине проезда и не требует трала для перемещения в пределах города.</p>
+    <p class="fse-paragraph">Работаю на двух машинах под разные задачи. Экскаватор-погрузчик подходит для больших объёмов, погрузки и планировки. Мини-экскаватор проходит в узкие места и аккуратно работает рядом с домом, забором и на готовом участке.</p>
   </div>
   <div class="fse-group animate-on-scroll">
     <figure class="fse-photo">
       <picture>
-        <source srcset="<?php echo esc_url( get_template_directory_uri() . '/img/ekskavator-pogruzchik-tehnika.webp' ); ?>" type="image/webp">
-        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ekskavator-pogruzchik-tehnika.jpg' ); ?>" alt="Экскаватор-погрузчик ЭКСКАВАТОР 39 с передним ковшом и обратной лопатой" class="fse-image" width="900" height="675" loading="lazy">
+        <source srcset="/wp-content/ekskavator39-assets/img/tehnika-dve-mashiny.webp" type="image/webp">
+        <img src="/wp-content/ekskavator39-assets/img/tehnika-dve-mashiny.jpg" alt="Экскаватор-погрузчик и мини-экскаватор на объекте у частного дома" class="fse-image" width="1600" height="900" loading="lazy">
       </picture>
-      <figcaption class="fse-photo-caption">Та самая машина, которая приедет к вам на объект: передний ковш для погрузки и планировки, задняя стрела для копки.</figcaption>
+      <figcaption class="fse-photo-caption">Две машины под разные условия: экскаватор-погрузчик для больших объёмов и мини-экскаватор для точной работы в стеснённых местах.</figcaption>
     </figure>
-    <table class="fse-table">
-      <tbody>
-        <tr><th>Марка и модель</th><td><?php kopka_e( 'machine_model' ); ?></td></tr>
-        <tr><th>Глубина копания</th><td><?php kopka_e( 'dig_depth' ); ?></td></tr>
-        <tr><th>Ширина ковшей</th><td><?php kopka_e( 'bucket_width' ); ?></td></tr>
-        <tr><th>Объём переднего ковша</th><td><?php kopka_e( 'front_bucket' ); ?></td></tr>
-        <tr><th>Навесное оборудование</th><td><?php kopka_e( 'attachments' ); ?></td></tr>
-      </tbody>
-    </table>
-    <p class="fse-paragraph"><a href="/tehnika/">Подробнее о технике</a></p>
+    <p class="fse-paragraph"><a href="/tehnika/" class="fse-button fse-button-secondary">Подробнее о технике</a></p>
   </div>
 </section>
-
 <!-- ===== ЦЕНЫ ===== -->
 <section id="prices" class="fse-section fse-prices fse-section-dark-alt">
   <div class="fse-group fse-section-header animate-on-scroll">
@@ -187,17 +178,22 @@ get_header();
     <p class="fse-paragraph fse-price-value"><span class="fse-highlight-price"><?php kopka_e( 'price_hour' ); ?></span></p>
     <p class="fse-paragraph">Минимальный заказ — <?php kopka_e( 'min_order' ); ?>. Оплата — по фактически отработанному времени на объекте.</p>
 
-    <h4 class="fse-heading fse-price-subhead">Подача техники на объект</h4>
-    <p class="fse-paragraph">Машина приезжает своим ходом, поэтому дорога считается отдельно от часов работы. Сумма подачи согласуется при обращении, ориентиры такие:</p>
+    <h3 class="fse-heading" style="margin-top:28px">Мини-экскаватор с оператором</h3>
+    <p class="fse-paragraph fse-price-value"><span class="fse-highlight-price">2300 ₽/час</span></p>
+    <p class="fse-paragraph">Минимальный заказ — <?php kopka_e( 'min_order' ); ?>. Для узких проездов и работ на готовом участке. <a href="/mini-ekskavator/">Подробнее о мини-экскаваторе</a></p>
+
+    <h4 class="fse-heading fse-price-subhead">Ставки и доставка</h4>
+    <p class="fse-paragraph">Дорога считается отдельно от часов работы. Доставка одна для обеих машин:</p>
     <table class="fse-table">
       <tbody>
-        <tr><th>По Калининграду</th><td><?php kopka_e( 'delivery_city' ); ?></td></tr>
-        <tr><th>За городом, в пределах 15 км</th><td><?php kopka_e( 'delivery_15km' ); ?></td></tr>
-        <tr><th>Дальше 15 км от города</th><td><?php kopka_e( 'delivery_far' ); ?></td></tr>
+        <tr><th>Экскаватор-погрузчик</th><td><?php kopka_e( 'price_hour' ); ?></td></tr>
+        <tr><th>Мини-экскаватор</th><td>2300 ₽/час</td></tr>
+        <tr><th>Доставка техники на объект</th><td>5000 ₽</td></tr>
+        <tr><th>Дальние выезды, дальше 15 км от города</th><td><?php kopka_e( 'delivery_far' ); ?></td></tr>
       </tbody>
     </table>
 
-    <p class="fse-paragraph fse-price-formula"><strong>Итог складывается так:</strong> время работы × <?php kopka_e( 'price_hour_num' ); ?> ₽ (но не меньше <?php kopka_e( 'min_order_hours' ); ?> часов) + подача техники по вашему адресу.</p>
+    <p class="fse-paragraph fse-price-formula"><strong>Итог складывается так:</strong> время работы × ставка машины (но не меньше <?php kopka_e( 'min_order_hours' ); ?> часов) + доставка.</p>
     <a href="<?php echo esc_attr( $tel ); ?>" class="fse-button fse-button-primary fse-button-large animate-scale">Узнать стоимость</a>
   </div>
 
@@ -205,7 +201,7 @@ get_header();
     <h3 class="fse-heading">Почему стоимость считается именно так</h3>
     <p class="fse-paragraph">Я работаю по часам, а не по фиксированной цене «за метр» или «за объект». Причина простая: две одинаковые по размерам траншеи — в сухом песке и в плотной глине с камнями — копаются за разное время. В тариф «за метр» эта разница всегда закладывается с запасом, и на лёгком грунте заказчик платит за сложные условия, которых у него на участке нет. При почасовой оплате вы платите за фактически выполненную работу.</p>
     <p class="fse-paragraph">Минимальный заказ — <?php kopka_e( 'min_order' ); ?>. Выезд состоит не только из копки: техника идёт на объект и обратно своим ходом, встаёт на позицию, на месте мы уточняем задачу. Из-за этого рабочий день делится на выезды, а не на отдельные часы, и взять заказ короче четырёх часов не получится, не подводя других клиентов на ту же дату.</p>
-    <p class="fse-paragraph">Подача вынесена отдельной строкой, а не спрятана в стоимость часа. Иначе заказчики в черте города оплачивали бы в составе своей ставки чужие поездки за 30 км. Отдельная строка оставляет расчёт понятным: видно, сколько стоит работа, а сколько — дорога.</p>
+    <p class="fse-paragraph">Доставка вынесена отдельной строкой, а не спрятана в стоимость часа: она фиксированная — 5000 ₽, для дальних выездов согласуется заранее — и не растёт вместе с объёмом работ. Так расчёт остаётся понятным: видно, сколько стоит работа, а сколько — дорога.</p>
     <p class="fse-paragraph">Все цифры известны до выезда. Если по фото участка и размерам видно, что задача не под эту машину, я скажу об этом заранее, а не на месте — так вы не платите за приезд впустую.</p>
   </div>
 
@@ -215,7 +211,7 @@ get_header();
       <li><i class="fas fa-cube fse-icon"></i> <strong>Объём работ</strong> — длина, глубина и ширина траншеи или размеры котлована.</li>
       <li><i class="fas fa-layer-group fse-icon"></i> <strong>Тип грунта</strong> — песок, суглинок, глина, камни, строительный мусор, старый бетон.</li>
       <li><i class="fas fa-door-open fse-icon"></i> <strong>Доступ на участок</strong> — ширина ворот и проезда, постройки, забор, деревья, теплицы, уклон.</li>
-      <li><i class="fas fa-route fse-icon"></i> <strong>Удалённость объекта</strong> — влияет на условия подачи техники.</li>
+      <li><i class="fas fa-route fse-icon"></i> <strong>Выбор машины</strong> — час экскаватора-погрузчика стоит 3000 ₽, мини-экскаватора — 2300 ₽.</li>
       <li><i class="fas fa-exclamation-triangle fse-icon"></i> <strong>Наличие коммуникаций</strong> — рядом с действующими трубами и кабелями темп намеренно снижается, часть грунта дорабатывается вручную.</li>
       <li><i class="fas fa-plus-circle fse-icon"></i> <strong>Дополнительные операции</strong> — планировка после копки, перемещение грунта, обратная засыпка.</li>
       <li><i class="fas fa-dolly fse-icon"></i> <strong>Куда девать вынутый грунт</strong> — распределить по участку или сложить в отвал под последующий вывоз.</li>
@@ -234,7 +230,7 @@ get_header();
     <ol class="fse-list">
       <li><strong>Что нужно сделать</strong> — траншея, котлован, планировка, погрузка.</li>
       <li><strong>Размеры</strong> — длина, примерная глубина и ширина; для котлована — габариты в плане.</li>
-      <li><strong>Адрес или населённый пункт</strong> — от этого зависят условия подачи.</li>
+      <li><strong>Адрес или населённый пункт</strong> — чтобы понять, когда смогу приехать.</li>
       <li><strong>Фото участка</strong> — 3–5 кадров: место работ, подъезд, ворота. Это самое полезное, что можно прислать.</li>
       <li><strong>Тип грунта, если знаете</strong> — песок, глина, суглинок, насыпной, каменистый.</li>
       <li><strong>Есть ли на участке коммуникации</strong> — трубы, кабель, септик, скважина, дренаж.</li>
@@ -274,7 +270,7 @@ get_header();
     <div class="fse-card animate-on-scroll">
       <div class="fse-card-icon"><i class="fas fa-calendar-check fse-icon"></i></div>
       <h3 class="fse-heading">2. Согласуем время и условия</h3>
-      <p class="fse-paragraph">Называю ориентировочное время работы, ставку и условия подачи. Если задача не под эту технику — скажу сразу.</p>
+      <p class="fse-paragraph">Называю ориентировочное время работы и ставку; доставка техники — 5000 ₽, дальние выезды — по договорённости. Если задача не под эту технику — скажу сразу.</p>
     </div>
     <div class="fse-card animate-on-scroll">
       <div class="fse-card-icon"><i class="fas fa-truck fse-icon"></i></div>
@@ -407,7 +403,7 @@ get_header();
       <a href="<?php echo esc_attr( $tel ); ?>" class="fse-button fse-button-primary fse-button-large animate-scale">Позвонить</a>
       <a href="<?php echo esc_url( $tg ); ?>" class="fse-button fse-button-secondary fse-button-large animate-scale" target="_blank" rel="noopener">Написать в Telegram</a>
       <?php echo kopka39_max_button_html( $max, 'fse-button fse-button-secondary fse-button-large' ); ?>
-      <a href="/kontakty/" class="fse-button fse-button-secondary fse-button-large">Оставить заявку</a>
+      <a href="<?php echo esc_url( kopka_d( 'max' ) ); ?>" class="fse-button fse-button-secondary fse-button-large">Оставить заявку</a>
     </div>
   </div>
   <div class="fse-group k3-inline-scene"><?php echo k3_scene_contact( 'inview' ); // phpcs:ignore ?></div>

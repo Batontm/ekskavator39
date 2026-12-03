@@ -25,7 +25,7 @@
 <div class="wp-block-button fse-button fse-button-primary"><a class="wp-block-button__link wp-element-button" href="tel:+79000000000">Позвонить</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"fse-button-secondary fse-button fse-button-secondary"} -->
-<div class="wp-block-button fse-button-secondary fse-button fse-button-secondary"><a class="wp-block-button__link wp-element-button" href="#contact">Оставить заявку</a></div>
+<div class="wp-block-button fse-button-secondary fse-button fse-button-secondary"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( kopka_d( 'max' ) ); ?>">Оставить заявку</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>

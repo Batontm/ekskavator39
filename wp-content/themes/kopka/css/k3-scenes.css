@@ -272,3 +272,10 @@ html body #pmgpt-menu-panel .pmgpt-menu-link:hover,
 html body #pmgpt-menu-panel .pmgpt-menu-link.is-current{ color: #FFA94D !important; }
 html body #pmgpt-menu-close, html body #pmgpt-menu-close svg{ color: #ECEDEE !important; }
 html body #pmgpt-menu-panel .pmgpt-menu-actions .fse-button-phone{ width: 100%; justify-content: center; text-align: center; }
+
+/* Animate the scene without creating a nested scrolling area. */
+.fse-group:has(.k3-stage),
+.fse-section:has(.k3-stage) {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}

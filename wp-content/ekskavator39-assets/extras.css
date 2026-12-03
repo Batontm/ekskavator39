@@ -199,3 +199,7 @@ html:has(.pmgpt-menu-panel.open) .kopka-cookie { display: none; }
     ul.fse-contact-list li.fse-contact-info > strong { display: inline !important; margin-right: 6px; }
     ul.fse-contact-list li.fse-contact-info > a { display: inline !important; }
 }
+
+
+/* Сцена «Сколько стоит»: правые подписи на узком экране прижаты к краю */
+@media (max-width: 560px){ .k3-tag[data-k3r]{ left: auto !important; right: 2%; } }

@@ -342,9 +342,10 @@ function k3_scene_hours( $mode = 'hero' ) {
 		$g    .= "<text transform='matrix(0.866 -0.5 0 1 {$pt[0]} {$pt[1]})' x='0' y='6' text-anchor='middle' font-family='Unbounded, sans-serif' font-weight='800' font-size='15' fill='#2a1a08' opacity='.8'>1 ч</text>";
 		$html .= k3_layer( $g, 'data-depth="' . ( 10 + $i * 6 ) . '" data-ey="' . ( -$i * 26 ) . '" data-ex="' . ( $i % 2 ? 12 : -12 ) . '"' );
 	}
-	$html .= k3_tag( kopka_d( 'price_hour' ), 64, 18, 'data-depth="28" data-ey="-78"' );
+	$html .= k3_tag( 'Погрузчик — ' . kopka_d( 'price_hour' ), 56, 22, 'data-depth="20" data-ey="-22" data-k3r="1"' );
+	$html .= k3_tag( 'Мини — 2300 ₽/час', 62, 37, 'data-depth="16" data-ey="-14" data-k3r="1"' );
 	$html .= k3_tag( 'Минимум ' . kopka_d( 'min_order' ), 2, 34, 'data-depth="20" data-ey="-40"' );
-	$html .= k3_tag( '+ подача по адресу', 58, 76, 'data-depth="8"' );
+	$html .= k3_tag( '+ доставка 5000 ₽', 58, 76, 'data-depth="8"' );
 	return k3_stage( $html, $mode );
 }
 

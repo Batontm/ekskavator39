@@ -2,11 +2,8 @@
 /**
  * Защита номера телефона от сборщиков контактов.
  *
- * В HTML страницы номера в открытом виде нет: вместо него
- * «+7 (952) 110-••-••», а ссылки tel: заменены на href="#" с номером
- * в закодированном атрибуте data-k3p. Полный номер собирает
- * js/k3-phone.js: на компьютере — при наведении курсора или фокусе
- * с клавиатуры, на телефоне — по нажатию (сразу открывается звонок).
+ * Видимый номер заменяется действием «Позвонить». Номер для набора
+ * восстанавливается обработчиком ссылки из атрибута data-k3p.
  *
  * Работает для всего вывода сайта (шаблоны, тексты страниц из базы,
  * шапка и футер), поэтому отдельные места править не нужно.
@@ -31,22 +28,6 @@ if ( ! defined( 'KOPKA39_PHONE_IN_SCHEMA' ) ) {
 /** Номер в закодированном виде: base64 от перевёрнутой строки. */
 function kopka39_phone_code() {
 	return base64_encode( strrev( kopka_d( 'phone_raw' ) ) );
-}
-
-/** «+7 (952) 110-06-09» → «+7 (952) 110-••-••». */
-function kopka39_phone_masked_text() {
-	$shown = kopka_d( 'phone' );
-	return preg_replace( '/\d{2}([^\d]+)\d{2}$/u', '••$1••', $shown );
-}
-
-function kopka39_phone_masked_html() {
-	$shown = kopka_d( 'phone' );
-	if ( ! preg_match( '/^(.*?)(\d{2}[^\d]+\d{2})$/u', $shown, $m ) ) {
-		return esc_html( $shown );
-	}
-	$tail = preg_replace( '/\d/', '•', $m[2] );
-	return '<span class="k3-phone" data-k3p="' . esc_attr( kopka39_phone_code() ) . '" title="Наведите или нажмите, чтобы увидеть номер">'
-		. esc_html( $m[1] ) . '<span class="k3-phone-tail">' . esc_html( $tail ) . '</span></span>';
 }
 
 function kopka39_phone_guard_filter( $html ) {
@@ -78,25 +59,28 @@ function kopka39_phone_guard_filter( $html ) {
 		$html
 	);
 
-	// 3. Номер в тексте → маска. Только в текстовых узлах, не внутри
-	//    <script>/<style>; в атрибутах (title, aria-label) — простой текст.
-	$parts  = preg_split( '#(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
-	$masked = kopka39_phone_masked_html();
-	$plain  = kopka39_phone_masked_text();
-	$alts   = array( $shown, esc_html( $shown ), $raw );
-	foreach ( $parts as $i => $part ) {
-		if ( '' === $part ) {
-			continue;
+	// Сохраняем иконки и оформление существующих ссылок. Отдельный номер
+	// в тексте превращаем в такую же доступную с клавиатуры ссылку.
+	$parts = preg_split( '#(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$link = '<a href="#" data-k3p="' . $code . '" data-k3-call="1">Позвонить</a>';
+	$national = substr( preg_replace( '/\D/', '', $raw ), -10 );
+	$separator = '[\s()–—-]*';
+	$number = '~(?:Позвонить\s*)?(?:\+7|8)' . $separator . implode( $separator, str_split( $national ) ) . '(?!\d)~iu';
+	$inside_link = false;
+	$show_menu_number = false;
+	foreach ( $parts as &$part ) {
+		if ( preg_match( '#^<a\b#i', $part ) ) {
+			$inside_link = true;
+			$show_menu_number = strpos( $part, 'class="ek-menu-call"' ) !== false;
+		} elseif ( preg_match( '#^</a>#i', $part ) ) {
+			$inside_link = false;
+			$show_menu_number = false;
 		}
-		if ( '<' === $part[0] ) {
-			if ( preg_match( '#^<(script|style)\b#i', $part ) ) {
-				continue;
-			}
-			$parts[ $i ] = str_replace( $alts, $plain, $part );
-			continue;
+		if ( ! $show_menu_number && $part !== '' && $part[0] !== '<' ) {
+			$part = preg_replace( $number, $inside_link ? 'Позвонить' : $link, $part );
 		}
-		$parts[ $i ] = str_replace( $alts, $masked, $part );
 	}
+	unset( $part );
 	return implode( '', $parts );
 }
 

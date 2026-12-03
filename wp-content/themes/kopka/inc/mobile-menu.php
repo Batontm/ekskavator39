@@ -58,9 +58,34 @@ function kopka39_mobile_menu_fill( $html ) {
 	if ( '' === $links ) {
 		return $html;
 	}
-	return preg_replace(
-		'#(<nav class="pmgpt-menu-links"[^>]*>).*?(</nav>)#s',
-		'$1' . str_replace( array( '\\', '$' ), array( '\\\\', '\$' ), $links ) . '$2',
+	require_once __DIR__ . '/site-data.php';
+	$data = kopka_site_data();
+
+	ob_start();
+	?>
+	<aside class="ek-menu-contact" aria-label="Связаться с оператором">
+		<p class="ek-menu-label">Позвонить</p>
+		<a class="ek-menu-call" href="<?php echo esc_url( 'tel:' . $data['phone_raw'] ); ?>"><?php echo esc_html( $data['phone'] ); ?></a>
+		<p class="ek-menu-label">Написать</p>
+		<div class="ek-menu-channels">
+			<a href="<?php echo esc_url( $data['max'] ); ?>"><span class="ek-channel-max" aria-hidden="true"><i class="fas fa-comment"></i><b>М</b></span>MAX</a>
+			<a href="<?php echo esc_url( $data['telegram'] ); ?>"><span class="ek-channel-tg" aria-hidden="true"><i class="fas fa-paper-plane"></i></span>Telegram</a>
+		</div>
+		<p class="ek-menu-label">Район выезда</p>
+		<p><?php echo esc_html( $data['area'] ); ?></p>
+		<p class="ek-menu-label">Часы работы</p>
+		<p><?php echo esc_html( $data['work_hours'] ); ?></p>
+		<a class="ek-menu-request" href="<?php echo esc_url( $data['max'] ); ?>">Оставить заявку</a>
+	</aside>
+	<?php
+	$contacts = ob_get_clean();
+	$html = str_replace( array( 'aria-label="Close menu"', 'aria-label="Menu"' ), array( 'aria-label="Закрыть меню"', 'aria-label="Меню"' ), $html );
+	$html = preg_replace( '#<div class="pmgpt-menu-actions">.*?</div>\s*</div>#s', '', $html, 1 );
+	return preg_replace_callback(
+		'#<nav class="pmgpt-menu-links"[^>]*>.*?</nav>#s',
+		static function () use ( $links, $contacts ) {
+			return '<div class="ek-menu-layout"><nav class="pmgpt-menu-links" aria-label="Разделы сайта">' . $links . '</nav>' . $contacts . '</div>';
+		},
 		$html,
 		1
 	);

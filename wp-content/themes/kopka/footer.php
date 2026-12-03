@@ -9,7 +9,7 @@
 
 <?php if ( get_theme_mod( 'pressmegpt_override_footer', true ) ) : ?>
 <div class="theme-designer-footer">
-    <?php echo kopka_inject_dynamic_menu( get_theme_mod( 'pressmegpt_custom_footer_html', '<footer class="fse-section fse-footer"><div class="fse-group fse-footer-content"><div class="fse-columns fse-footer-columns"><div class="fse-column fse-footer-about"><img src="https://placehold.co/200x60/EEE/999?text=Logo" alt="kopka Logo" class="fse-image fse-footer-logo"><p class="fse-paragraph">Индивидуальный предприниматель в сфере земляных работ. Экскаватор-погрузчик с оператором в Калининграде и области.</p></div><div class="fse-column fse-footer-links"><h4 class="fse-heading">Быстрые Ссылки</h4><ul class="fse-footer-menu"><li><a href="/">Home</a></li></ul></div><div class="fse-column fse-footer-contact"><h4 class="fse-heading">Связаться</h4><ul class="fse-contact-list"><li><i class="fas fa-map-marker-alt"></i> <span>Калининград и область</span></li><li><i class="fas fa-phone"></i> <span><a href="tel:+79000000000">+7 (900) 000-00-00</a></span></li><li><i class="fas fa-envelope"></i> <span><a href="mailto:info@kopka.ru">info@kopka.ru</a></span></li></ul></div></div><div class="fse-footer-bottom"><p class="fse-copyright">&copy; 2026 kopka. Все права защищены.</p></div></div></footer>' ), 'footer' ); ?>
+    <?php echo kopka_inject_dynamic_menu( get_theme_mod( 'pressmegpt_custom_footer_html', '<footer class="fse-section fse-footer"><div class="fse-group fse-footer-content"><div class="fse-columns fse-footer-columns"><div class="fse-column fse-footer-about"><img src="https://placehold.co/200x60/EEE/999?text=Logo" alt="kopka Logo" class="fse-image fse-footer-logo"><p class="fse-paragraph">Земляные работы экскаватором-погрузчиком и мини-экскаватором с оператором в Калининграде и области.</p></div><div class="fse-column fse-footer-links"><h4 class="fse-heading">Быстрые Ссылки</h4><ul class="fse-footer-menu"><li><a href="/">Home</a></li></ul></div><div class="fse-column fse-footer-contact"><h4 class="fse-heading">Связаться</h4><ul class="fse-contact-list"><li><i class="fas fa-map-marker-alt"></i> <span>Калининград и область</span></li><li><i class="fas fa-phone"></i> <span><a href="tel:+79000000000">+7 (900) 000-00-00</a></span></li><li><i class="fas fa-envelope"></i> <span><a href="mailto:info@kopka.ru">info@kopka.ru</a></span></li></ul></div></div><div class="fse-footer-bottom"><p class="fse-copyright">&copy; 2026 kopka. Все права защищены.</p></div></div></footer>' ), 'footer' ); ?>
 </div>
 <?php else : ?>
 <footer id="colophon" class="site-footer">
@@ -44,6 +44,7 @@
 
 </div>
 
+<?php get_template_part( 'template-parts/contact-dock' ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

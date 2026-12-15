@@ -24,6 +24,7 @@ get_header();
 
 <!-- ===== HERO (псевдо-3D) ===== -->
 <?php include get_template_directory() . '/template-parts/hero-3d.php'; ?>
+<?php include WPMU_PLUGIN_DIR . '/water/home.php'; ?>
 <?php get_template_part( 'template-parts/work-stack' ); ?>
 
 <!-- ===== УСЛУГИ ===== -->
@@ -115,6 +116,8 @@ get_header();
     </div>
 
   </div>
+
+
 
   <div class="fse-group animate-on-scroll">
     <blockquote class="fse-quote">
@@ -216,7 +219,7 @@ get_header();
       <li><i class="fas fa-plus-circle fse-icon"></i> <strong>Дополнительные операции</strong> — планировка после копки, перемещение грунта, обратная засыпка.</li>
       <li><i class="fas fa-dolly fse-icon"></i> <strong>Куда девать вынутый грунт</strong> — распределить по участку или сложить в отвал под последующий вывоз.</li>
     </ul>
-    <p class="fse-paragraph"><a href="/tseny/">Смотреть страницу цен</a></p>
+    <p class="fse-paragraph"><a href="/tseny/">Смотреть страницу цен</a> · <a href="/septiki-i-drenazh/stoimost-montazha/">Стоимость монтажа септиков и дренажа</a></p>
   </div>
 </section>
 
